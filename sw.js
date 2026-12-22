@@ -6,7 +6,7 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("rundoc-v") && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // 화면(index.html)은 새 버전을 먼저 받아 보고, 3초 안에 안 오면 저장본을 보여 준다
 // 나머지 파일(그림·아이콘·글꼴)은 저장본을 먼저 보여 주고 뒤에서 새로 받아 둔다
